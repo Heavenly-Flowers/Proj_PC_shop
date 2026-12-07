@@ -1,0 +1,15 @@
+.venv
+venv
+.git
+.vscode
+.idea
+__pycache__
+**/__pycache__
+*.pyc
+**/*.pyc
+.env
+.secret_key
+db.sqlite3
+db.sqlite3-*
+*.log
+staticfiles

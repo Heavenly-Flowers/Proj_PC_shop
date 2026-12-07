@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Категории товаров</h1>
+<ul>
+    {% for category in categories %}
+        <li><a href="{% url 'core:category_detail' category.pk %}">{{ category.name }}</a></li>
+    {% empty %}
+        <li>Категории пока не добавлены.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

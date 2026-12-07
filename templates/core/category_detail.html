@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{{ category.name }} — ПкЗаЦенуОЗУ{% endblock %}
+{% block content %}
+<a href="{% url 'core:home' %}">Все категории</a>
+<h1>{{ category.name }}</h1>
+<form method="get">
+    <label for="q">Поиск в категории</label>
+    <input id="q" name="q" value="{{ query }}" type="search">
+    <button type="submit">Найти</button>
+    <a href="{% url 'core:category_detail' category.pk %}">Сбросить</a>
+</form>
+{% for product in page %}
+    <article>
+        <h2><a href="{% url 'core:product_detail' product.pk %}">{{ product.name }}</a></h2>
+        <p>{{ product.price }} ₽</p>
+        <p>{% if product.is_available %}В наличии{% else %}Нет в наличии{% endif %}</p>
+    </article>
+{% empty %}
+    <p>Товары не найдены.</p>
+{% endfor %}
+{% if page.has_other_pages %}
+    <nav aria-label="Страницы категории">
+        {% if page.has_previous %}<a href="?q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">Назад</a>{% endif %}
+        <span>{{ page.number }} из {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a href="?q={{ query|urlencode }}&amp;page={{ page.next_page_number }}">Далее</a>{% endif %}
+    </nav>
+{% endif %}
+{% endblock %}

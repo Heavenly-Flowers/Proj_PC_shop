@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Заказ №{{ order.pk }}</h1>
+<p>Дата: {{ order.created_at|date:'d.m.Y H:i' }}</p>
+<p>Статус: {{ order.get_status_display }}</p>
+<p>Получатель: {{ order.name }}</p>
+<p>Телефон: {{ order.phone }}</p>
+<p>Адрес: {{ order.address }}</p>
+<table>
+    <thead><tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th></tr></thead>
+    <tbody>{% for item in order.items.all %}<tr><td>{{ item.name }}</td><td>{{ item.price }} ₽</td><td>{{ item.quantity }}</td><td>{{ item.total }} ₽</td></tr>{% endfor %}</tbody>
+</table>
+<p>Итого: {{ order.total }} ₽</p>
+{% endblock %}

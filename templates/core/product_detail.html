@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} — ПкЗаЦенуОЗУ{% endblock %}
+{% block content %}
+<h1>{{ product.name }}</h1>
+<p>Категория: <a href="{% url 'core:category_detail' product.category_id %}">{{ product.category }}</a></p>
+{{ product.description|linebreaks }}
+<p>Цена: {{ product.price }} ₽</p>
+{% if product.is_available %}
+    <form method="post" action="{% url 'core:cart_add' product.pk %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Добавить в корзину</button>
+    </form>
+{% else %}<p>Нет в наличии.</p>{% endif %}
+{% endblock %}

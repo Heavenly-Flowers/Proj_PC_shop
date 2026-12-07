@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Корзина</h1>
+{% if items %}
+    <table>
+        <thead><tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th><th>Действие</th></tr></thead>
+        <tbody>
+        {% for item in items %}
+            <tr>
+                <td><a href="{% url 'core:product_detail' item.product.pk %}">{{ item.product.name }}</a>{% if not item.product.is_available %} — нет в наличии{% endif %}</td>
+                <td>{{ item.product.price }} ₽</td>
+                <td>
+                    <form method="post" action="{% url 'core:cart_update' item.product.pk %}">
+                        {% csrf_token %}
+                        <label for="quantity-{{ item.product.pk }}">Количество</label>
+                        <input id="quantity-{{ item.product.pk }}" type="number" name="quantity" value="{{ item.quantity }}" min="1" max="99" required>
+                        <button type="submit">Обновить</button>
+                    </form>
+                </td>
+                <td>{{ item.total }} ₽</td>
+                <td>
+                    <form method="post" action="{% url 'core:cart_remove' item.product.pk %}">
+                        {% csrf_token %}<button type="submit">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p>Итого: {{ total }} ₽</p>
+    <a href="{% url 'core:checkout' %}">Оформить заказ</a>
+{% else %}<p>Корзина пуста.</p>{% endif %}
+{% endblock %}
