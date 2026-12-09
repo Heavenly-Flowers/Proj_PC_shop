@@ -2,7 +2,7 @@
 {% block content %}
 <h1>Корзина</h1>
 {% if items %}
-    <table>
+    <div class="table-wrap"><table>
         <thead><tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th><th>Действие</th></tr></thead>
         <tbody>
         {% for item in items %}
@@ -26,8 +26,8 @@
             </tr>
         {% endfor %}
         </tbody>
-    </table>
-    <p>Итого: {{ total }} ₽</p>
-    <a href="{% url 'core:checkout' %}">Оформить заказ</a>
+    </table></div>
+    <p class="total">Итого: {{ total }} ₽</p>
+    <a class="action" href="{% url 'core:checkout' %}">Оформить заказ</a>
 {% else %}<p>Корзина пуста.</p>{% endif %}
 {% endblock %}

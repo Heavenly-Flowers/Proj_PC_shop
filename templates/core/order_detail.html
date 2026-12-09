@@ -6,9 +6,9 @@
 <p>Получатель: {{ order.name }}</p>
 <p>Телефон: {{ order.phone }}</p>
 <p>Адрес: {{ order.address }}</p>
-<table>
+<div class="table-wrap"><table>
     <thead><tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th></tr></thead>
     <tbody>{% for item in order.items.all %}<tr><td>{{ item.name }}</td><td>{{ item.price }} ₽</td><td>{{ item.quantity }}</td><td>{{ item.total }} ₽</td></tr>{% endfor %}</tbody>
-</table>
-<p>Итого: {{ order.total }} ₽</p>
+</table></div>
+<p class="total">Итого: {{ order.total }} ₽</p>
 {% endblock %}

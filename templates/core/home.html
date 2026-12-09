@@ -1,7 +1,11 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1>Категории товаров</h1>
-<ul>
+<section class="hero">
+    <h1>Комплектующие для ПК</h1>
+    <p>Выберите категорию, чтобы посмотреть товары и цены.</p>
+</section>
+<h2 class="section-label">Категории товаров</h2>
+<ul class="category-grid">
     {% for category in categories %}
         <li><a href="{% url 'core:category_detail' category.pk %}">{{ category.name }}</a></li>
     {% empty %}

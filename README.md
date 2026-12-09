@@ -29,6 +29,7 @@ docker compose exec web python manage.py createsuperuser
 
 ```powershell
 docker compose down
+docker compose stop
 ```
 
 Данные сохраняются в файле `db.sqlite3` в папке проекта.
